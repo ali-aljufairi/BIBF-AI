@@ -22,6 +22,8 @@ This website now serves as my personal blog where I share insights, notes, and r
 
 ### Local Development 🖥️
 
+The default setup reads notes from `common_md/` and copies assets into `public/md_assets/`. No environment file is required. To override these paths, copy `.env.example` to `.env` and edit the local copy. Use a dedicated output directory because the copy step clears it before each build.
+
 ```bash
 git clone https://github.com/Ali-Aljufairi/BIBF-AI
 cd BIBF-AI

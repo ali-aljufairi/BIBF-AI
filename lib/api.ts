@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { getFilesRecursively } from "./modules/find-files-recusively.mjs";
 import { getMDExcerpt } from "./markdownToHtml";
 
-const mdDir = path.join(process.cwd(), process.env.COMMON_MD_DIR || "");
+const mdDir = path.join(process.cwd(), process.env.COMMON_MD_DIR || "./common_md");
 
 export function getPostBySlug(slug: string, fields: string[] = []) {
   const realSlug = slug.replace(/\.md(?:#[^\)]*)?$/, "");
@@ -97,7 +97,7 @@ export function updateMarkdownLinks(markdown: string, currSlug: string) {
   // Point links to files next to the Markdown (images, PDFs) at their copy in
   // public/. Paths may be relative to the note's own folder or to common_md/,
   // and may contain one level of parentheses, e.g. "image (1).png".
-  const relAssetDir = path.relative("./public", process.env.MD_ASSET_DIR || "");
+  const relAssetDir = path.relative("./public", process.env.MD_ASSET_DIR || "./public/md_assets");
   const noteDir = path.dirname(currSlug);
   markdown = markdown.replaceAll(
     /(\[[^\[\]]*\]\()((?:[^()\s]|\([^()\s]*\))+)(\))/g,
