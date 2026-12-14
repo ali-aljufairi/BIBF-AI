@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/images/logo.gif" alt="fabriclogo" width="400" height="400"/>
+<img src=".github/images/logo.gif" alt="Blog logo" width="400" height="400"/>
 
 </div>
 
@@ -8,7 +8,7 @@
 
 Live site: https://notes.aljufairi.org
 
-Pageview-only analytics loads `https://metrics.aljufairi.org/script.js` from `pages/_app.tsx` (Pages Router) and `app/layout.tsx` (App Router) with this site's public website ID. It sends origin/path and origin-only referrers, excludes queries/fragments/titles, uses no cookies or storage, respects Do Not Track, and has no session replay. Change the public website ID in the layout when moving to another collector; no secret is required. The authenticated dashboard is private: https://sin.koi-procyon.ts.net:9443 (Tailscale required).
+Pageview-only analytics loads `https://metrics.aljufairi.org/script.js` from `pages/_app.tsx` (Pages Router) and `app/layout.tsx` (App Router) with this site's public website ID. It sends origin/path and origin-only referrers, excludes queries/fragments/titles, uses no cookies or storage, respects Do Not Track, and has no session replay. Change the public website ID in the layout when moving to another collector; no secret is required. The authenticated dashboard requires Tailscale and a separate login.
 
 > **Updated July 2025:** This website was originally created as a repository of notes from AWS machine learning training conducted at BIBF (Bahrain Institute of Banking and Finance). Due to growing interest in these resources, it has evolved into my personal blog and knowledge-sharing platform.
 
@@ -34,6 +34,7 @@ npm run dev
 
 ```bash
 git clone https://github.com/Ali-Aljufairi/BIBF-AI
+cd BIBF-AI
 docker build -t bibf-ai .
 docker run -p 3000:3000 bibf-ai
 ```
@@ -44,8 +45,8 @@ docker run -p 3000:3000 bibf-ai
 
 <br/>
 
-<a href="https://bibf-ai.vercel.app/BIBF-AI" style="text-decoration: none;">
-  <img src="https://img.shields.io/badge/Go%20to%20the%20website-BIBF AI-6281d8?style=flat-square" alt="Go to the website" />
+<a href="https://notes.aljufairi.org" style="text-decoration: none;">
+  <img src="https://img.shields.io/badge/Go%20to%20the%20website-BIBF%20AI-6281d8?style=flat-square" alt="Go to the website" />
 </a>
 
 
@@ -77,7 +78,7 @@ Images go in `common_md/attachments/` and are linked with a relative path, for e
 
 To preview locally before pushing, run `npm run dev` and open http://localhost:3000.
 
-##  Project Structure 📂
+## Project Structure 📂
 
 - `@/`: Contains reusable components and libraries.
 - `@types/`: Contains TypeScript type definitions.
