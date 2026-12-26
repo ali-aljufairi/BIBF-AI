@@ -22,6 +22,7 @@ function Search({ visible, setVisible }: Props) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchResult[]>([]);
 
   useEffect(() => {
@@ -57,7 +58,8 @@ function Search({ visible, setVisible }: Props) {
     fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: controller.signal })
       .then((res) => res.json())
       .then(setResults)
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [query]);
 
@@ -65,7 +67,7 @@ function Search({ visible, setVisible }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-ink/30 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-x-0 bottom-0 top-16 z-50 flex items-start justify-center bg-paper/80 px-4 pt-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setVisible(false);
       }}
@@ -73,7 +75,7 @@ function Search({ visible, setVisible }: Props) {
       aria-modal="true"
       aria-label="Search notes"
     >
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-rule bg-surface shadow-2xl shadow-ink/20">
+      <div className="w-full max-w-2xl overflow-hidden rounded-sm bg-surface">
         <label htmlFor="search" className="flex items-center gap-3 border-b border-rule px-4">
           <SearchIcon className="h-5 w-5 shrink-0 text-subtle" />
           <input
@@ -81,24 +83,25 @@ function Search({ visible, setVisible }: Props) {
             id="search"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search notes, e.g. SageMaker, prompt engineering"
-            className="h-14 w-full bg-transparent text-base text-ink placeholder:text-subtle focus:outline-none"
+            onChange={(e) => {
+              setLoading(Boolean(e.target.value.trim()));
+              setQuery(e.target.value);
+            }}
+            aria-label="Search notes"
+            placeholder="Search notes"
+            className="h-14 min-w-0 w-full bg-transparent text-base text-ink placeholder:text-subtle focus:outline-none"
             autoComplete="off"
           />
-          <kbd className="hidden rounded border border-rule bg-sunken px-1.5 font-mono text-[0.7rem] text-subtle sm:inline">
+          <kbd className="hidden bg-sunken px-1.5 font-mono text-[0.7rem] text-subtle sm:inline">
             Esc
           </kbd>
         </label>
 
         <div className="max-h-[60vh] overflow-y-auto">
-          {query.trim() && results.length === 0 && (
+          {!loading && query.trim() && results.length === 0 && (
             <p className="px-5 py-8 text-center text-sm text-subtle">No notes match “{query}”.</p>
           )}
-          {!query.trim() && (
-            <p className="px-5 py-8 text-center text-sm text-subtle">Type to search titles and note text.</p>
-          )}
-          <ul className="divide-y divide-rule">
+          <ul aria-busy={loading} className="divide-y divide-rule">
             {results.map(({ item }) => (
               <li key={item.slug}>
                 <Link
@@ -108,7 +111,7 @@ function Search({ visible, setVisible }: Props) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-3">
                       <h3 className="truncate font-semibold text-ink">{item.title}</h3>
-                      <span className="shrink-0 font-mono text-xs text-subtle tabular">{formatDate(item.date, "iso")}</span>
+                      <span className="hidden shrink-0 sm:inline text-xs text-subtle tabular">{formatDate(item.date, "iso")}</span>
                     </div>
                     <p className="mt-1 line-clamp-2 text-sm text-subtle">{item.excerpt}</p>
                   </div>

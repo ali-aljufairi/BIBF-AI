@@ -28,17 +28,16 @@ const Home: React.FC<HomeProps> = ({ posts, noteCount, topics }) => {
         }}
       />
 
-      <section className="hero-glow">
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 text-center sm:px-6 md:pb-24">
-          <AsciiHero className="mx-auto block h-[220px] w-full max-w-3xl sm:h-[320px]" />
-          <h1 className="mx-auto mt-6 max-w-[18ch] text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">
-            Writing about AI, the cloud, and building things.
+      <section>
+        <div className="mx-auto max-w-6xl px-4 py-6 text-center sm:px-6">
+          <AsciiHero className="mx-auto block h-[150px] w-full max-w-3xl sm:h-[210px]" />
+          <h1 className="mx-auto mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-ink sm:text-5xl">
+            AI and cloud computing
           </h1>
-          <p className="mx-auto mt-5 max-w-[56ch] text-lg leading-relaxed text-subtle">
-            I&apos;m Ali. This is my blog and my notebook: essays on AI products, plus everything I learned in the AWS
-            machine learning program at BIBF.
+          <p className="mt-3 text-lg leading-relaxed text-subtle">
+            Essays on AI products and notes from the AWS machine learning program at BIBF.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link href="/blog" className="btn-primary">
               Read the blog
             </Link>
@@ -63,14 +62,14 @@ const Home: React.FC<HomeProps> = ({ posts, noteCount, topics }) => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="text-2xl font-semibold tracking-tight text-ink">Notes from BIBF</h2>
           <Link href="/notes" className="flex items-center gap-1 text-sm text-cobalt hover:underline">
             All {noteCount} notes <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 md:grid-cols-3">
+        <ul className="mt-6 grid gap-px overflow-hidden bg-rule sm:grid-cols-2 md:grid-cols-3">
           {topics.map((topic) => (
             <li key={topic.name}>
               <Link
@@ -79,7 +78,7 @@ const Home: React.FC<HomeProps> = ({ posts, noteCount, topics }) => {
               >
                 <span>
                   <span className="block font-semibold text-ink">{topic.name}</span>
-                  <span className="mt-1 block font-mono text-xs text-subtle tabular">
+                  <span className="mt-1 block text-xs text-subtle tabular">
                     {topic.count} {topic.count === 1 ? "note" : "notes"}
                   </span>
                 </span>

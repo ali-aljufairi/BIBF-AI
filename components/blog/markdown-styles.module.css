@@ -167,7 +167,7 @@
 /* Blocks */
 .markdown-body blockquote {
   padding: 0.2em 0 0.2em 1.1em;
-  border-left: 3px solid rgb(var(--signal));
+  background: rgb(var(--surface));
   color: rgb(var(--subtle));
 }
 
@@ -185,7 +185,7 @@
 .markdown-body img {
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 2px;
   border: 1px solid rgb(var(--rule));
   background: rgb(var(--surface));
 }
@@ -201,7 +201,7 @@
 .markdown-body code {
   font-size: 0.86em;
   padding: 0.15em 0.4em;
-  border-radius: 6px;
+  border-radius: 2px;
   background: rgb(var(--sunken));
   color: rgb(var(--ink));
 }
@@ -209,7 +209,7 @@
 .markdown-body pre {
   overflow-x: auto;
   padding: 1.1em 1.25em;
-  border-radius: 12px;
+  border-radius: 2px;
   border: 1px solid rgb(var(--rule));
   background: rgb(var(--sunken));
   font-size: 0.86rem;
@@ -229,7 +229,7 @@
   font-size: 0.8em;
   border: 1px solid rgb(var(--rule));
   border-bottom-width: 2px;
-  border-radius: 6px;
+  border-radius: 2px;
   background: rgb(var(--surface));
 }
 
@@ -267,7 +267,7 @@
 .markdown-body details {
   padding: 0.8em 1em;
   border: 1px solid rgb(var(--rule));
-  border-radius: 12px;
+  border-radius: 2px;
 }
 
 .markdown-body summary {

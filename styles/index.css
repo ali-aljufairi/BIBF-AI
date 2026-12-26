@@ -6,7 +6,7 @@
 
 /*
  * Design tokens. Layout concept: a dark, terminal-flavoured blog. Ink-black
- * canvas, one signal blue, monospace for metadata, and an animated ASCII
+ * canvas, one signal blue,  and an animated ASCII
  * hero as the single loud element. Dark only. Colors are RGB channels so
  * Tailwind can apply alpha.
  */
@@ -25,6 +25,8 @@
     --good: 74 222 128;
     --bad: 251 113 133;
     color-scheme: dark;
+    --scrollbar-thumb: rgb(var(--subtle) / 0.55);
+    --scrollbar-hover: rgb(var(--subtle));
   }
 
   html {
@@ -67,33 +69,24 @@
 }
 
 @layer components {
-  .eyebrow {
-    @apply font-mono text-[0.72rem] uppercase tracking-[0.12em] text-cobalt;
-  }
-
   .card {
-    @apply rounded-2xl border border-rule bg-surface transition duration-200 hover:border-cobalt/40 hover:bg-sunken;
+    @apply rounded-sm bg-surface transition duration-200 hover:bg-sunken;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-signal px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rule px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink/40;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-rule px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink/40;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-lg border border-rule px-3 py-1.5 font-mono text-xs text-subtle transition hover:border-ink/40 hover:text-ink;
+    @apply inline-flex items-center gap-1.5 py-2 text-sm text-subtle transition hover:text-ink;
   }
 
   .chip[aria-pressed="true"] {
-    @apply border-signal bg-signal text-white;
-  }
-
-  /* Soft blue light under a hero */
-  .hero-glow {
-    background: radial-gradient(44rem 16rem at 50% 70%, rgb(var(--signal) / 0.13), transparent 72%);
+    @apply text-cobalt underline underline-offset-8;
   }
 }
 
@@ -102,3 +95,12 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); }
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
