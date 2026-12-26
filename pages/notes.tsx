@@ -1,6 +1,6 @@
 import { GetStaticProps } from "next";
 import { useRouter } from "next/router";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { NextSeo } from "next-seo";
 import { Filter } from "lucide-react";
 import Layout from "../components/misc/layout";
@@ -16,11 +16,14 @@ interface NotesProps {
 const Notes: React.FC<NotesProps> = ({ notes, topics }) => {
   const router = useRouter();
   const [filter, setFilter] = useState("");
+  useEffect(() => {
+    if (router.isReady) setFilter(typeof router.query.q === "string" ? router.query.q : "");
+  }, [router.isReady, router.query.q]);
   const topicSlug = typeof router.query.topic === "string" ? router.query.topic : null;
   const activeTopic = topics.find((t) => slugifyCategory(t.name) === topicSlug)?.name ?? null;
 
-  const setTopic = (name: string | null) => {
-    const query = name ? { topic: slugifyCategory(name) } : {};
+  const setTopic = (name: string | null, text = filter) => {
+    const query = { ...(name ? { topic: slugifyCategory(name) } : {}), ...(text ? { q: text } : {}) };
     router.replace({ pathname: "/notes", query }, undefined, { shallow: true, scroll: false });
   };
 
@@ -37,18 +40,14 @@ const Notes: React.FC<NotesProps> = ({ notes, topics }) => {
     <Layout>
       <NextSeo title="Notes · Ali Aljufairi" description="Every note on machine learning, AWS and the cloud." />
 
-      <section className="hero-glow border-b border-rule">
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pt-20">
-          <p className="eyebrow">Notes</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-[-0.035em] text-ink md:text-6xl">The BIBF notebook</h1>
-          <p className="mt-4 max-w-[60ch] text-lg text-subtle">
-            {notes.length} notes from the AWS machine learning program at BIBF and after, newest first.
-          </p>
+      <section className="border-b border-rule">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <h1 className="text-4xl font-bold tracking-[-0.035em] text-ink md:text-5xl">The BIBF notebook</h1>
 
-          <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+          <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap gap-x-5 gap-y-1" role="group" aria-label="Filter by topic">
               <button type="button" className="chip" aria-pressed={!activeTopic} onClick={() => setTopic(null)}>
-                All <span className="tabular opacity-70">{notes.length}</span>
+                All
               </button>
               {topics.map((t) => (
                 <button
@@ -58,7 +57,7 @@ const Notes: React.FC<NotesProps> = ({ notes, topics }) => {
                   aria-pressed={activeTopic === t.name}
                   onClick={() => setTopic(activeTopic === t.name ? null : t.name)}
                 >
-                  {t.name} <span className="tabular opacity-70">{t.count}</span>
+                  {t.name}
                 </button>
               ))}
             </div>
@@ -70,8 +69,10 @@ const Notes: React.FC<NotesProps> = ({ notes, topics }) => {
                 type="search"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
+                onBlur={() => setTopic(activeTopic, filter)}
+                onKeyDown={(e) => { if (e.key === "Enter") setTopic(activeTopic, filter); }}
                 placeholder="Filter by title or text"
-                className="h-10 w-full rounded-lg border border-rule bg-surface pl-9 pr-4 text-sm text-ink placeholder:text-subtle focus:border-ink/40 focus:outline-none"
+                className="h-10 w-full rounded-sm border border-rule bg-surface pl-9 pr-4 text-sm text-ink placeholder:text-subtle focus:border-ink/40 focus:outline-none"
               />
             </label>
           </div>
@@ -93,7 +94,7 @@ const Notes: React.FC<NotesProps> = ({ notes, topics }) => {
               className="mt-4 text-sm font-medium text-cobalt hover:underline"
               onClick={() => {
                 setFilter("");
-                setTopic(null);
+                setTopic(null, "");
               }}
             >
               Clear filters
