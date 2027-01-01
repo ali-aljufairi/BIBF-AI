@@ -27,8 +27,8 @@ The default setup reads notes from `common_md/` and copies assets into `public/m
 ```bash
 git clone https://github.com/Ali-Aljufairi/BIBF-AI
 cd BIBF-AI
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 <br/>
 
@@ -78,7 +78,7 @@ Write the rest in normal Markdown: headings, lists, tables, code blocks and imag
 
 Images go in `common_md/attachments/` and are linked with a relative path, for example `![Diagram](attachments/diagram.png)`. Links to other notes, such as `[SageMaker](Amazon%20Sage%20Maker.md)`, get a hover preview and show up under "Linked from" on the other note.
 
-To preview locally before pushing, run `npm run dev` and open http://localhost:3000.
+To preview locally before pushing, run `pnpm run dev` and open http://localhost:3000.
 
 ## Project Structure 📂
 
