@@ -1,0 +1,4 @@
+allowBuilds:
+  "@tsparticles/engine": false
+  sharp: false
+  tsparticles-engine: false
